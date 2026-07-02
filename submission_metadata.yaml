@@ -7,24 +7,29 @@
 # ============================================================================
 # Team identity
 # ============================================================================
-team_name: "YOUR_TEAM_NAME"  # <-- fill in
+team_name: "Alpha Innovators"  # <-- fill in
 
 primary_contact:
   name: "Shyam Sarath"
   email: "shyamsarath0@gmail.com"
-  phone: "+91-XXXXXXXXXX"  # <-- fill in
+  phone: "+91-8590470247"  # <-- fill in
 
 team_members:
   - name: "Shyam Sarath"
     email: "shyamsarath0@gmail.com"
     role: "ML Engineer"
 
+team_members:
+    - name: "Kumar devraj"
+      email: "kumardevraj131@gmail.com"
+      role: " Data Analyst"
+
 # ============================================================================
 # Code and reproducibility
 # ============================================================================
-github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"  # <-- fill in after you push
+github_repo: https://github.com/shyamsm10/redrob-ranker.git"  # <-- fill in after you push
 
-sandbox_link: "https://colab.research.google.com/YOUR_NOTEBOOK_LINK"  # <-- you must create this, see note below
+sandbox_link: "https://colab.research.google.com/drive/10ILjp0vyJB9aVA-PKDnTXCstrpgLxt_G?usp=sharing"  # <-- you must create this, see note below
 
 reproduce_command: "python src/rank.py --input data/candidates.jsonl --output outputs/top_100_candidates.csv"
 # The single command that produces submission.csv from candidates.jsonl.
@@ -45,7 +50,7 @@ compute:
   pre_computation_time_minutes: 0
 
 ai_tools_used:
-  - "Claude"
+  - "Claude" 
 
 ai_usage_summary: |
   Used Claude (Anthropic) as the primary development assistant: reading and
