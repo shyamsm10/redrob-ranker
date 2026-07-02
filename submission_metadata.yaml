@@ -1,0 +1,80 @@
+# Redrob Hackathon — Submission Metadata Template
+#
+# Copy this file to your repo root as `submission_metadata.yaml` and fill it in.
+# The fields here should match what you submit via the portal at upload time.
+# Stage 3 review uses this file to verify your portal metadata.
+
+# ============================================================================
+# Team identity
+# ============================================================================
+team_name: "YOUR_TEAM_NAME"  # <-- fill in
+
+primary_contact:
+  name: "Shyam Sarath"
+  email: "shyamsarath0@gmail.com"
+  phone: "+91-XXXXXXXXXX"  # <-- fill in
+
+team_members:
+  - name: "Shyam Sarath"
+    email: "shyamsarath0@gmail.com"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/YOUR_USERNAME/redrob-ranker"  # <-- fill in after you push
+
+sandbox_link: "https://colab.research.google.com/YOUR_NOTEBOOK_LINK"  # <-- you must create this, see note below
+
+reproduce_command: "python src/rank.py --input data/candidates.jsonl --output outputs/top_100_candidates.csv"
+# The single command that produces submission.csv from candidates.jsonl.
+# Should run end-to-end within 5 minutes on CPU with 16GB RAM and no network.
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Cloud sandbox, Linux"
+  cpu_cores: 4
+  ram_gb: 16
+  python_version: "3.12"
+  os: "Ubuntu 24.04"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: false
+  pre_computation_time_minutes: 0
+
+ai_tools_used:
+  - "Claude"
+
+ai_usage_summary: |
+  Used Claude (Anthropic) as the primary development assistant: reading and
+  distilling the JD into a structured requirement model, designing the hybrid
+  scoring architecture, writing and iterating on the scoring/honeypot-detection
+  code, and empirically calibrating thresholds against the full candidate pool.
+  No candidate data was sent to any external LLM API during ranking itself —
+  the ranking step (src/rank.py) makes zero network calls.
+
+methodology_summary: |
+  Hybrid, fully local (CPU-only, no network) ranker. The JD is hand-distilled
+  once into a structured requirement model: must-have concepts (embeddings
+  retrieval, vector DB/hybrid search, Python, ranking eval frameworks),
+  nice-to-haves, and explicit disqualifiers pulled directly from the JD's
+  "things we explicitly do NOT want" section (title-chasers, framework
+  tutorial GitHubs, consulting-only careers, CV/speech without NLP, closed-
+  source-only). Final score combines: (1) concept-evidence matching across
+  skills + career history text, not just a skills list, (2) TF-IDF cosine
+  similarity to the JD for paraphrase coverage, (3) career trajectory fit
+  (title relevance, YoE band, production-deployment evidence), (4) hard
+  penalties for JD-stated disqualifiers, (5) a multiplicative behavioral
+  signal modifier (recency, recruiter response rate, interview/offer
+  reliability). Honeypots are filtered via a weighted multi-signal
+  consistency check, calibrated empirically against the full 100K pool to
+  avoid over-flagging natural data noise. Runs the full pool in ~60s.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
